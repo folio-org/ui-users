@@ -146,7 +146,7 @@ export default function getListDataFormatter(
       key:'renewals',
       view: formatMessage({ id: 'ui-users.loans.columns.renewals' }),
       formatter: loan => loan.renewalCount || 0,
-      sorter: loan => loan.renewalCount,
+      sorter: loan => loan.renewalCount || 0,
     },
     'location': {
       key:'location',
