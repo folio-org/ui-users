@@ -12,10 +12,8 @@ jest.mock('../../../../hooks/usePatronGroups', () => jest.fn());
 const renderFormatters = () => renderHook(() => useUserVersionHistoryFormatters()).result.current;
 
 const isNoValue = node => node?.type === NoValue;
-// contactTypes labels are <FormattedMessage> elements; unmatched codes stay raw strings.
-const contactTypeIds = (fieldFormatter, value) => fieldFormatter
-  .preferredContactTypeIds(value)
-  .map(item => item?.props?.id ?? item);
+// contactTypes labels are translated strings; unmatched codes stay raw strings.
+const contactTypeIds = (fieldFormatter, value) => fieldFormatter.preferredContactTypeIds(value);
 
 describe('useUserVersionHistoryFormatters', () => {
   beforeEach(() => {

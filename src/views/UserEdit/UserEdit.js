@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { v4 as uuidv4 } from 'uuid';
-import { FormattedMessage } from 'react-intl';
+import { FormattedMessage, injectIntl } from 'react-intl';
 
 import {
   chunk,
@@ -29,7 +29,7 @@ import {
 
 import UserForm from './UserForm';
 import { toUserAddresses, getFormAddressList } from '../../components/data/converters/address';
-import contactTypes from '../../components/data/static/contactTypes';
+import getContactTypes from '../../components/data/static/contactTypes';
 import {
   OKAPI_TENANT_HEADER,
   USER_FIELDS_TO_CHECK,
@@ -42,6 +42,7 @@ import withUserRoles from '../../components/Wrappers/withUserRoles';
 
 class UserEdit extends React.Component {
   static propTypes = {
+    intl: PropTypes.object.isRequired,
     stripes: PropTypes.object,
     resources: PropTypes.object,
     history: PropTypes.object,
@@ -110,6 +111,8 @@ class UserEdit extends React.Component {
   }
 
   getPreferredContactTypeIdsFormValue(preferredContactTypeIds) {
+    const contactTypes = getContactTypes(this.props.intl);
+
     return preferredContactTypeIds?.map(c => contactTypes.find(t => t.value === c)).filter(Boolean);
   }
 
@@ -644,4 +647,4 @@ class UserEdit extends React.Component {
   }
 }
 
-export default withOkapiKy(withUserRoles(UserEdit));
+export default injectIntl(withOkapiKy(withUserRoles(UserEdit)));

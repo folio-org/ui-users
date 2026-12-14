@@ -112,6 +112,17 @@ describe('Render Edit contact Information component', () => {
     expect(prefEmailCommInputField).toHaveValue('Prog');
   });
 
+  it('should filter Preferred contact options on user input without crashing (HELIOS-250)', async () => {
+    renderEditContactInfo(props);
+    const preferredContactInput = document.querySelector('[id="adduser_preferredcontact-input"]');
+
+    await userEvent.type(preferredContactInput, 'ui-users.data.contactTypes.te');
+
+    expect(preferredContactInput).toHaveValue('ui-users.data.contactTypes.te');
+    expect(screen.getByText('ui-users.data.contactTypes.textMessage')).toBeInTheDocument();
+    expect(screen.queryByText('ui-users.data.contactTypes.mail')).not.toBeInTheDocument();
+  });
+
   it('should render with disabled fields', () => {
     renderEditContactInfo({ ...props, disabled: true });
 

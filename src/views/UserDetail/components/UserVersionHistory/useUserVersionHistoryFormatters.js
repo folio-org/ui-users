@@ -6,7 +6,7 @@ import { useCustomFieldsQuery } from '@folio/stripes/smart-components';
 
 import useDepartmentsQuery from '../../../../hooks/useDepartmentsQuery';
 import usePatronGroups from '../../../../hooks/usePatronGroups';
-import contactTypes from '../../../../components/data/static/contactTypes';
+import getContactTypes from '../../../../components/data/static/contactTypes';
 import {
   AUDIT_CHANGE_TYPE,
   CUSTOM_FIELDS_ENTITY_TYPE,
@@ -114,8 +114,8 @@ const useUserVersionHistoryFormatters = () => {
   );
 
   const contactTypesMap = useMemo(
-    () => Object.fromEntries(contactTypes.map(type => [type.value, type.label])),
-    [],
+    () => Object.fromEntries(getContactTypes({ formatMessage }).map(type => [type.value, type.label])),
+    [formatMessage],
   );
 
   const loanAnonymizationPreferencesMap = useMemo(
