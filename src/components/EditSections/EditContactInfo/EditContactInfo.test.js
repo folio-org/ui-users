@@ -1,6 +1,6 @@
 import { Form } from 'react-final-form';
 
-import { screen } from '@folio/jest-config-stripes/testing-library/react';
+import { screen, within } from '@folio/jest-config-stripes/testing-library/react';
 import userEvent from '@folio/jest-config-stripes/testing-library/user-event';
 
 import renderWithRouter from 'helpers/renderWithRouter';
@@ -110,6 +110,21 @@ describe('Render Edit contact Information component', () => {
 
     await userEvent.type(prefEmailCommInputField, 'Prog');
     expect(prefEmailCommInputField).toHaveValue('Prog');
+  });
+
+  it('should filter Preferred contact options on user input without crashing (HELIOS-250)', async () => {
+    renderEditContactInfo(props);
+    const preferredContactInput = document.querySelector('[id="adduser_preferredcontact-input"]');
+
+    await userEvent.type(preferredContactInput, 'ui-users.data.contactTypes.te');
+
+    expect(preferredContactInput).toHaveValue('ui-users.data.contactTypes.te');
+    // matched text is wrapped in a highlight <mark>, so the label is split across
+    // elements and can't be found with getByText; compare the option's text content instead
+    const options = within(screen.getByRole('listbox', { name: /preferredContact$/ })).getAllByRole('option');
+
+    expect(options).toHaveLength(1);
+    expect(options[0]).toHaveTextContent('ui-users.data.contactTypes.textMessage');
   });
 
   it('should render with disabled fields', () => {

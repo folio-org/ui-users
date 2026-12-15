@@ -1,13 +1,15 @@
-import { FormattedMessage } from 'react-intl';
+export const contactTypeIds = {
+  email: '002',
+  mail: '001',
+  sms: '003',
+};
 
-const types = [
-  { value: '002', name: 'email', label: <FormattedMessage id="ui-users.data.contactTypes.email" /> },
-  { value: '001', name: 'mail', label: <FormattedMessage id="ui-users.data.contactTypes.mail" /> },
-  { value: '003', name: 'sms', label: <FormattedMessage id="ui-users.data.contactTypes.textMessage" /> },
+// Labels are plain translated strings (not React elements) so they can be
+// filtered by MultiSelection and used as string keys.
+const getContactTypes = (intl) => [
+  { value: contactTypeIds.email, name: 'email', label: intl.formatMessage({ id: 'ui-users.data.contactTypes.email' }) },
+  { value: contactTypeIds.mail, name: 'mail', label: intl.formatMessage({ id: 'ui-users.data.contactTypes.mail' }) },
+  { value: contactTypeIds.sms, name: 'sms', label: intl.formatMessage({ id: 'ui-users.data.contactTypes.textMessage' }) },
 ];
 
-export const contactTypesMap = types.reduce((acc, type) => {
-  acc[type.name] = type;
-  return acc;
-}, {});
-export default types;
+export default getContactTypes;

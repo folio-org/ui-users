@@ -1,11 +1,11 @@
 import _ from 'lodash';
-import React from 'react';
+import React, { useMemo } from 'react';
 import PropTypes from 'prop-types';
-import { FormattedList, FormattedMessage } from 'react-intl';
+import { FormattedList, FormattedMessage, useIntl } from 'react-intl';
 import { Row, Col, Accordion, KeyValue, Headline, NoValue } from '@folio/stripes/components';
 
 import UserAddresses from '../../UserAddresses';
-import contactTypes from '../../data/static/contactTypes';
+import getContactTypes from '../../data/static/contactTypes';
 import { CUSTOM_FIELDS_SECTION } from '../../../constants';
 import ViewCustomFieldsSection from '../ViewCustomFieldsSection';
 
@@ -18,6 +18,8 @@ const ContactInfo = ({
   addresses,
   customFields,
 }) => {
+  const intl = useIntl();
+  const contactTypes = useMemo(() => getContactTypes(intl), [intl]);
   const preferredContactIds = _.get(user, ['personal', 'preferredContactTypeIds'], null) ?? [
     _.get(user, ['personal', 'preferredContactTypeId'], ''),
   ];

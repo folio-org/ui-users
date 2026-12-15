@@ -2,12 +2,12 @@ import { Button, Icon } from '@folio/stripes/components';
 import { IfPermission } from '@folio/stripes/core';
 import { useMemo } from 'react';
 import { FormattedMessage } from 'react-intl';
-import { contactTypesMap } from '../../../../components/data/static/contactTypes';
+import { contactTypeIds } from '../../../../components/data/static/contactTypes';
 
 export function shouldAllowSendingText(user) {
   return !!(
     user?.personal &&
-    user.personal.preferredContactTypeIds?.includes(contactTypesMap.sms.value) &&
+    user.personal.preferredContactTypeIds?.includes(contactTypeIds.sms) &&
     user.personal.mobilePhone?.length > 0
   );
 }

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   FormattedMessage,
   injectIntl,
@@ -19,7 +20,7 @@ import { AddressEditList } from '@folio/stripes/smart-components';
 
 import EditCustomFieldsSection from '../EditCustomFieldsSection';
 import { toAddressTypeOptions } from '../../data/converters/address_type';
-import contactTypes from '../../data/static/contactTypes';
+import getContactTypes from '../../data/static/contactTypes';
 import { preferredEmailCommunicationOptions } from './constants';
 import { CUSTOM_FIELDS_SECTION } from '../../../constants';
 
@@ -32,6 +33,7 @@ const EditContactInfo = ({
   disabled,
   isCreateMode = false,
 }) => {
+  const contactTypes = useMemo(() => getContactTypes(intl), [intl]);
   const selectedPreferredContactTypes = useField('personal.preferredContactTypeIds', { subscription: { value: true } }).input.value;
   const isMobileContactTypePreferred = Array.isArray(selectedPreferredContactTypes) && selectedPreferredContactTypes.some(t => t.name === 'sms');
 

@@ -1,6 +1,10 @@
-import contactTypes, { contactTypesMap } from './contactTypes';
+import getContactTypes, { contactTypeIds } from './contactTypes';
+
+const intl = { formatMessage: ({ id }) => id };
 
 describe('contactTypes', () => {
+  const contactTypes = getContactTypes(intl);
+
   test('contains 3 types', () => {
     expect(contactTypes.length).toEqual(3);
   });
@@ -13,9 +17,17 @@ describe('contactTypes', () => {
     });
   });
 
-  test('mapping is correct', () => {
+  test('exposes ids by name', () => {
     contactTypes.forEach((contactType) => {
-      expect(contactTypesMap[contactType.name]).toEqual(contactType);
+      expect(contactTypeIds[contactType.name]).toEqual(contactType.value);
     });
+  });
+
+  test('labels are translated strings', () => {
+    expect(contactTypes.map(({ label }) => label)).toEqual([
+      'ui-users.data.contactTypes.email',
+      'ui-users.data.contactTypes.mail',
+      'ui-users.data.contactTypes.textMessage',
+    ]);
   });
 });
