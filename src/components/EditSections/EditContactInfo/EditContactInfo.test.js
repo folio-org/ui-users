@@ -1,6 +1,6 @@
 import { Form } from 'react-final-form';
 
-import { screen } from '@folio/jest-config-stripes/testing-library/react';
+import { screen, within } from '@folio/jest-config-stripes/testing-library/react';
 import userEvent from '@folio/jest-config-stripes/testing-library/user-event';
 
 import renderWithRouter from 'helpers/renderWithRouter';
@@ -119,8 +119,12 @@ describe('Render Edit contact Information component', () => {
     await userEvent.type(preferredContactInput, 'ui-users.data.contactTypes.te');
 
     expect(preferredContactInput).toHaveValue('ui-users.data.contactTypes.te');
-    expect(screen.getByText('ui-users.data.contactTypes.textMessage')).toBeInTheDocument();
-    expect(screen.queryByText('ui-users.data.contactTypes.mail')).not.toBeInTheDocument();
+    // matched text is wrapped in a highlight <mark>, so the label is split across
+    // elements and can't be found with getByText; compare the option's text content instead
+    const options = within(screen.getByRole('listbox', { name: /preferredContact$/ })).getAllByRole('option');
+
+    expect(options).toHaveLength(1);
+    expect(options[0]).toHaveTextContent('ui-users.data.contactTypes.textMessage');
   });
 
   it('should render with disabled fields', () => {

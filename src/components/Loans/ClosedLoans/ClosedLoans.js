@@ -110,7 +110,7 @@ class ClosedLoans extends React.Component {
         return contributorsListString;
       },
       [this.columnMapping.dueDate]: loan => loan.dueDate,
-      [this.columnMapping.renewals]: loan => loan.renewalCount,
+      [this.columnMapping.renewals]: loan => loan.renewalCount || 0,
       [this.columnMapping.returnDate]: loan => loan.systemReturnDate,
       [this.columnMapping.checkinServicePoint]: loan => _.get(loan, ['checkinServicePoint', 'name'], '-'),
     };

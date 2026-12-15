@@ -163,7 +163,7 @@ const VersionHistoryForm = ({ handleSubmit, pristine, submitting, fieldOptions }
 
         <div className={css.indentedSection}>
           <Row>
-            <Col xs={2} md={1}>
+            <Col xs={6}>
               <Field
                 name="durationLength"
                 component={TextField}
@@ -173,7 +173,7 @@ const VersionHistoryForm = ({ handleSubmit, pristine, submitting, fieldOptions }
                 required={isDuration}
               />
             </Col>
-            <Col xs={4} md={2}>
+            <Col xs={6}>
               <Field
                 name="durationUnit"
                 component={Select}
