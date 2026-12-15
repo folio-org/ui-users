@@ -31,6 +31,7 @@
 * Fix Unknown user display in Departments settings by adding missing permissions. Refs UIU-3571.
 * Fix typo: spell 'assignment' correctly, consistently. Refs UIU-3633.
 * *BREAKING* Add "Anonymize closed loans" preference to the user record, shown when user-specific loan anonymization is enabled in the circulation settings. Bumps consumed `users` interface to 16.6 and optional `users-keycloak` to 1.2. Refs UIU-3595.
+* Fix sorting error in renewal count column. Refs UIU-3509.
 
 ## [13.0.2] (https://github.com/folio-org/ui-users/tree/v13.0.2) (2026-06-12)
 [Full Changelog](https://github.com/folio-org/ui-users/compare/v13.0.1...v13.0.2)
