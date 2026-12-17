@@ -34,6 +34,7 @@
 * Fix sorting error in renewal count column. Refs UIU-3509.
 * Adjusted the field widths to fix the value display issue in the Settings > Version history section. Refs UIU-3634.
 * Fix crash when typing in the "Preferred contact" field on the Edit user page by using translated string labels for contact type options. Fixes UIU-3641.
+* Resolve rendering failure on loan details page. Refs UIU-3635.
 
 ## [13.0.2] (https://github.com/folio-org/ui-users/tree/v13.0.2) (2026-06-12)
 [Full Changelog](https://github.com/folio-org/ui-users/compare/v13.0.1...v13.0.2)
