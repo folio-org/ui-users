@@ -59,18 +59,21 @@ class LoanDetailContainer extends React.Component {
       records: 'loans',
       path: (_q, _p, _r, _l, props) => {
         const {
-          match: { params: { id } },
+          match: { params: { id, loanid } },
           stripes,
         } = props;
-        const query = `query=(userId==${id}) sortby id&limit=2000`;
 
-        if (stripes.hasInterface('circulation-bff-loans', '1.3')
-          && stripes.hasPerm('circulation-bff.loans.collection.get')) {
-          return `circulation-bff/loans?${query}`;
-        }
+        if (id && loanid) {
+          const query = `query=(userId==${id} and id==${loanid})`;
 
-        if (stripes.hasPerm('circulation.loans.collection.get')) {
-          return `circulation/loans?${query}`;
+          if (stripes.hasInterface('circulation-bff-loans', '1.3')
+            && stripes.hasPerm('circulation-bff.loans.collection.get')) {
+            return `circulation-bff/loans?${query}`;
+          }
+
+          if (stripes.hasPerm('circulation.loans.collection.get')) {
+            return `circulation/loans?${query}`;
+          }
         }
 
         return null;
