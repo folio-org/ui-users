@@ -2,7 +2,7 @@
 
 .label {
   margin-top: var(--gutter-static-two-thirds);
-  color: #333;
+  color: var(--color-text);
   font-size: calc(var(--gutter-static-two-thirds) * 2);
   font-weight: normal;
   margin-bottom: var(--gutter-static-one-third);

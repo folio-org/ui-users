@@ -1,7 +1,7 @@
 @import "@folio/stripes-components/lib/variables.css";
 
 .label {
-  color: #444;
+  color: var(--color-text);
   margin-bottom: var(--gutter-static-one-third);
 }
 

@@ -19,7 +19,7 @@
 
 .separator {
   width: 100%;
-  border-bottom: 1px solid #cecece;
+  border-bottom: 1px solid var(--color-border);
   margin: auto;
   margin-bottom: 14px;
 }

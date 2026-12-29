@@ -1,18 +1,18 @@
 @import "@folio/stripes-components/lib/variables";
 
 .item {
-  border-color: #999;
+  border-color: var(--color-border);
   border-width: 1px 1px 0 1px;
   border-style: solid;
   &:last-of-type {
-    border-bottom: 1px solid #999;
+    border-bottom: 1px solid var(--color-border);
     margin-bottom: 4px;
   }
 }
 
 .content {
   padding: 14px;
-  background-color: #F7F7F7;
+  background-color: var(--bg-hover);
   width: 100%;
 }
 
