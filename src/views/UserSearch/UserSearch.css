@@ -30,7 +30,7 @@
 
 /* reset button wrap - minor alignment adjustment */
 .resetButtonWrap {
-  color: rgba(0, 0, 0, 0.62);
+  color: var(--color-text-p2);
 
   button {
     padding: 0 6px 0 3px;

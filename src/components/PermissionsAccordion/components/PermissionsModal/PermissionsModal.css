@@ -5,7 +5,7 @@
 }
 
 .modalHeader {
-  background-color: #fff;
+  background-color: var(--bg);
 }
 
 .modalFooter {
@@ -20,8 +20,8 @@
 
 .resetButtonWrap {
   &.resetButton {
-     border-color: rgba(0, 0, 0, 0.62);
-     color: rgba(0, 0, 0, 0.62);
+     border-color: var(--color-border);
+     color: var(--color-text-p2);
    }
 }
 

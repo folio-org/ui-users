@@ -1,11 +1,11 @@
 .removePermissionButton{
 & .removePermissionIcon{
-    fill: #999;
+    fill: var(--color-icon);
     transition: fill .2s ease;
   }
 &:hover{
 & .removePermissionIcon{
-    fill: #555;
+    fill: var(--color-icon);
   }
 }
 }
